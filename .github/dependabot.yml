@@ -1,0 +1,45 @@
+version: 2
+updates:
+  # Only the root: packages-smoke, src/backend and src/framework/* are left out on purpose
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule: { interval: 'weekly' }
+    cooldown: { default-days: 3 }
+    groups:
+      angular:
+        patterns: ['@angular/*', '@angular-devkit/*', '@schematics/angular', 'angular-eslint', 'ng-packagr']
+        update-types: ['minor', 'patch']
+      minor-and-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+    ignore:
+      # This fork stays on its Angular major: a new one is planned by hand, all of these together
+      - dependency-name: '@angular/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@angular-devkit/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@schematics/angular'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'angular-eslint'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'ng-packagr'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@angular/cdk'
+        update-types: ['version-update:semver-minor']
+      # Each Angular version supports only certain TypeScript minors
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # @angular/fire 21 and the peer dependency of firebase-auth need firebase 12
+      - dependency-name: 'firebase'
+        update-types: ['version-update:semver-major']
+      # Follows the Node.js major in .nvmrc
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule: { interval: 'weekly' }
+    cooldown: { default-days: 3 }
+    groups:
+      minor-and-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
