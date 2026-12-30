@@ -119,7 +119,7 @@
     "browserstack-local": "~1.5.12",
     "colors.js": "1.2.4",
     "concurrently": "^9.2.1",
-    "conventional-changelog-cli": "1.3.4",
+    "conventional-changelog-cli": "5.0.0",
     "cypress": "^15.3.0",
     "del": "3.0.0",
     "doc-prsr": "2.2.0",
