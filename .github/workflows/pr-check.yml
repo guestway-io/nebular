@@ -111,12 +111,12 @@ jobs:
           name: built-packages
           path: dist
       - name: BrowserStack Setup
-        uses: 'browserstack/github-actions@93aebce225b754566349151c0676b26b005e591b'
+        uses: 'browserstack/github-actions@e1ceb209003b8bf050dac07c9038347259fed39c'
         with:
           username: ${{ env.BSU }}
           access-key: ${{ env.BSK }}
       - name: Start BrowserStackLocal Tunnel
-        uses: browserstack/github-actions/setup-local@93aebce225b754566349151c0676b26b005e591b
+        uses: browserstack/github-actions/setup-local@e1ceb209003b8bf050dac07c9038347259fed39c
         with:
           local-testing: start
       - name: Test packages
@@ -124,7 +124,7 @@ jobs:
       - name: Test schematics
         run: npm run test:schematics
       - name: Stop BrowserStackLocal Tunnel
-        uses: browserstack/github-actions/setup-local@93aebce225b754566349151c0676b26b005e591b
+        uses: browserstack/github-actions/setup-local@e1ceb209003b8bf050dac07c9038347259fed39c
         with:
           local-testing: stop
       - name: Upload coverage to codecov
